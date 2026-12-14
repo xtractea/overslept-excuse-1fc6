@@ -8,5 +8,12 @@ parts = {
 }
 sentence = f"{parts['alarm']}, {parts['truce']}, and {parts['result']}."
 
-Path("/output").mkdir(parents=True, exist_ok=True)
-Path("/output/entry.txt").write_text(sentence + "\n", encoding="utf-8")
+def wake(cap: int = 120) -> None:
+    if len(sentence) > cap:
+        raise ValueError(f"overslept by {len(sentence) - cap} chars")
+    Path("/output").mkdir(parents=True, exist_ok=True)
+    Path("/output/entry.txt").write_text(sentence + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    wake()
